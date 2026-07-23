@@ -1,0 +1,19 @@
+# Database
+vouchers.db
+*.db-shm
+*.db-wal
+
+# Node
+node_modules/
+dist/
+
+# Go
+bin/
+
+# Env
+.env
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
