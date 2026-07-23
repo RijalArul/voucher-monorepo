@@ -6,11 +6,21 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"voucher-backend/config"
+	"voucher-backend/db"
 	"voucher-backend/routes"
 )
 
 func main() {
 	cfg := config.Load()
+
+	if err := db.Open(cfg.DBPath); err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
+
+	if err := db.Migrate(); err != nil {
+		log.Fatal(err)
+	}
 
 	r := gin.Default()
 	routes.Register(r)
