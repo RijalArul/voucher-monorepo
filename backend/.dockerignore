@@ -1,0 +1,7 @@
+vouchers.db
+*.db-shm
+*.db-wal
+.env
+Dockerfile
+.dockerignore
+bin/
