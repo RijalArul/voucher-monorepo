@@ -7,6 +7,7 @@ import (
 
 	"voucher-backend/config"
 	"voucher-backend/db"
+	"voucher-backend/helpers"
 	"voucher-backend/routes"
 )
 
@@ -23,6 +24,7 @@ func main() {
 	}
 
 	r := gin.Default()
+	r.Use(helpers.CORS(cfg.AllowedOrigin))
 	routes.Register(r)
 
 	log.Printf("listening on :%s", cfg.Port)
