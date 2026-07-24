@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      PORT: "8080"
+      DB_PATH: /data/vouchers.db
+    volumes:
+      # Named volume so the SQLite file survives container restarts.
+      - voucher-db:/data
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  voucher-db:
